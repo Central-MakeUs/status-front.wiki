@@ -13,6 +13,8 @@ VITE_API_URL=https://api.example.com
 
 ## 기본 사용법
 
+타입 지정이 필수
+
 ### GET 요청
 
 ```typescript
