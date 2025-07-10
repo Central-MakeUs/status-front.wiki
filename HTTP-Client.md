@@ -104,6 +104,75 @@ await api.delete('/users/123');
 const deleteResult = await api.delete<{message: string}>('/users/123');
 ```
 
+### 쿼리 파라미터 (params) 사용
+
+```typescript
+// 기본 params 사용
+const users = await api.get<User[]>('/users', {
+  params: {
+    page: '1',
+    limit: '10'
+  }
+});
+// 요청 URL: /users?page=1&limit=10
+
+// 여러 파라미터 사용
+const searchResult = await api.get<User[]>('/users', {
+  params: {
+    search: 'john',
+    status: 'active',
+    sort: 'created_at',
+    order: 'desc'
+  }
+});
+// 요청 URL: /users?search=john&status=active&sort=created_at&order=desc
+
+// POST 요청에서 params 사용
+const result = await api.post<User>('/users', newUser, {
+  params: {
+    notify: 'true'
+  }
+});
+// 요청 URL: /users?notify=true
+
+// PUT 요청에서 params 사용
+const updatedUser = await api.put<User>('/users/123', userData, {
+  params: {
+    version: '2'
+  }
+});
+// 요청 URL: /users/123?version=2
+
+// PATCH 요청에서 params 사용
+const patchedUser = await api.patch<User>('/users/123', partialData, {
+  params: {
+    fields: 'name,email'
+  }
+});
+// 요청 URL: /users/123?fields=name,email
+
+// DELETE 요청에서 params 사용
+await api.delete('/users/123', {
+  params: {
+    force: 'true'
+  }
+});
+// 요청 URL: /users/123?force=true
+
+// params와 헤더 함께 사용
+const data = await api.get<User[]>('/users', {
+  params: {
+    page: '1',
+    limit: '20'
+  },
+  headers: {
+    'Authorization': `Bearer ${token}`,
+    'X-Custom-Header': 'value'
+  }
+});
+// 요청 URL: /users?page=1&limit=20 (헤더 포함)
+```
+
 ### 헤더 추가
 
 ```typescript
@@ -136,4 +205,6 @@ const data = await api.get<any>('/data', options1);
 ## 기타
 
 - `Content-Type: application/json`이 기본값
+- `params` 옵션을 사용하여 쿼리 파라미터를 자동으로 URL 인코딩
+- 모든 HTTP 메서드(GET, POST, PUT, PATCH, DELETE)에서 params 사용 가능
 - interceptor, token은 추후 인증 관련 로직 작업 시 별도 파일로 추가 예정
